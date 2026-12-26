@@ -1,0 +1,13 @@
+# PLE entry: Plan-Verify-Solve Physical Engineering Harness v2.
+# Model choice: google-cloud/gemini-4-hydrogen (officially listed among Kaggle's
+# 11 sponsored models; strong score-per-dollar on PLE-Bench dev-29).
+name: ple-plan-verify-hydrogen
+model_api: google-cloud/gemini-4-hydrogen
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  MAX_OUTPUT_TOKENS: "32000"
+  CONTEXT_BUDGET_TOKENS: "160000"
+  TOOL_RESULT_CHARS: "16000"
