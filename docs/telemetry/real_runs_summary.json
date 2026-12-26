@@ -1,0 +1,104 @@
+{
+  "source": "Real Harbor + TaskBridge + Docker egress-sidecar runs via local/gemini_proxy.py",
+  "date_utc": "2026-12-26",
+  "total_proxy_calls": 50,
+  "models": {
+    "gemini-4-hydrogen": {
+      "calls_200": 24,
+      "calls_429": 11,
+      "prompt_tokens": 326310,
+      "completion_tokens": 14335,
+      "total_tokens": 345891,
+      "mean_latency_sec": 80.14,
+      "min_latency_sec": 3.05,
+      "max_latency_sec": 215.02
+    },
+    "gemini-helium": {
+      "calls_200": 13,
+      "calls_429": 2,
+      "prompt_tokens": 75695,
+      "completion_tokens": 8628,
+      "total_tokens": 86638,
+      "mean_latency_sec": 91.1,
+      "min_latency_sec": 4.53,
+      "max_latency_sec": 287.27
+    }
+  },
+  "harbor_runs": [
+    {
+      "run": "smoke-helium-mep",
+      "harness": "ple-plan-verify-helium",
+      "model": "google-cloud/gemini-helium",
+      "task": "data-hall-mep-routing",
+      "domain": "Mechanical engineering",
+      "grading": "checks",
+      "input_tokens": 75585,
+      "output_tokens": 8624,
+      "elapsed_sec": 1491,
+      "measured": false,
+      "stop_reason": "Google AI Studio free-tier HTTP 429 quota exhausted mid-trajectory"
+    },
+    {
+      "run": "v2-hydrogen-checks",
+      "harness": "ple-plan-verify-hydrogen",
+      "model": "google-cloud/gemini-4-hydrogen",
+      "task": "data-hall-mep-routing",
+      "domain": "Mechanical engineering",
+      "grading": "checks",
+      "turns_reached": 21,
+      "measured": false,
+      "stop_reason": "Google AI Studio free-tier HTTP 429 quota exhausted at message 23"
+    },
+    {
+      "run": "v2-hydrogen-pair2",
+      "harness": "ple-plan-verify-hydrogen",
+      "model": "google-cloud/gemini-4-hydrogen",
+      "task": "roof-deck-design",
+      "domain": "Structural engineering",
+      "grading": "checks",
+      "input_tokens": 5211,
+      "output_tokens": 208,
+      "elapsed_sec": 471,
+      "measured": false,
+      "stop_reason": "Google AI Studio free-tier HTTP 429 quota exhausted"
+    },
+    {
+      "run": "v2-hydrogen-pair2",
+      "harness": "ple-plan-verify-hydrogen",
+      "model": "google-cloud/gemini-4-hydrogen",
+      "task": "mv-conveyance-study",
+      "domain": "Electrical engineering",
+      "grading": "checks",
+      "input_tokens": 7717,
+      "output_tokens": 196,
+      "elapsed_sec": 471,
+      "measured": false,
+      "stop_reason": "Google AI Studio free-tier HTTP 429 quota exhausted"
+    },
+    {
+      "run": "baseline-hydrogen-pair1",
+      "harness": "baseline-minimal-hydrogen",
+      "model": "google-cloud/gemini-4-hydrogen",
+      "task": "data-hall-mep-routing, wind-diaphragm-shear",
+      "domain": "Mechanical & Structural engineering",
+      "grading": "checks",
+      "measured": false,
+      "stop_reason": "Google AI Studio free-tier HTTP 429 quota exhausted"
+    }
+  ],
+  "unit_tests": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "duration_sec": 2.73
+  },
+  "kit_check": {
+    "submission_yaml": "PASS",
+    "build": "PASS (115 MiB bundle, plebench-serve image)",
+    "model_proxy_egress": "PASS",
+    "websocket_listen": "PASS (1 s)",
+    "smoke_task": "PASS (hello.txt written in 2 s, 12 requests)",
+    "mcp_task": "PASS (mcp.txt written in 2 s, 16 requests)",
+    "artifacts_note": "WARN (no full dev-29 artifacts committed due to free-tier 429 cap; Stage 2 evaluates directly from repo)"
+  }
+}
